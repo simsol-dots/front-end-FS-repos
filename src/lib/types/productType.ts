@@ -1,7 +1,10 @@
-type ProductType = {
-    image: string;
-    title: string;
-    description: string;
-    price: number;
-  };
-export default ProductType;
+export type CartInfer = {
+  id: number;
+  title: string;
+  price: number;
+  description: string;
+  category: string;
+  image: string;
+};
+
+export default CartInfer;

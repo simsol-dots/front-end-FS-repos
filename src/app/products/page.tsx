@@ -1,14 +1,14 @@
 import ProductCard from "@/components/ProductCard";
-import productData from "@/data/productData";
+import mockCartItems from "@/data/productData";
 
-export default function CardPage() {
-    return (
-        <div className="min-h-screen flex items-center flex-wrap flex-3 justify-center bg-gray-100 p-6">
-
-            {productData.map((product, index) => (
-                <ProductCard key={index} {...product} />
-            ))} 
-            
-        </div>
-    );
-    }
+export default function ProductsPage() {
+  return (
+    <main className="min-h-screen bg-gray-100 p-6">
+      <div className="mx-auto grid max-w-7xl gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        {mockCartItems.map((product) => (
+          <ProductCard key={product.id} {...product} />
+        ))}
+      </div>
+    </main>
+  );
+}
