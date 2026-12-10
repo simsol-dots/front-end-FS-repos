@@ -1,4 +1,27 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Better Auth social sign-in
+
+A Next.js 16 sign-in screen using Better Auth with Google and GitHub OAuth.
+
+## Local setup
+
+Requires Node.js 22.13 or newer for the built-in SQLite driver.
+
+1. Copy `.env.example` to `.env.local` and generate `BETTER_AUTH_SECRET` with `openssl rand -base64 32`.
+2. Create a Google OAuth client and use this authorized redirect URI:
+   `http://localhost:3000/api/auth/callback/google`
+3. Create a GitHub OAuth App and use this authorization callback URL:
+   `http://localhost:3000/api/auth/callback/github`
+4. Add both client IDs and secrets to `.env.local`.
+5. Initialize the local database with `npx auth@latest migrate`.
+6. Start the app with `npm run dev` and open `http://localhost:3000`.
+
+For production, set `BETTER_AUTH_URL` to the public application origin and update both providers with matching HTTPS callback URLs.
+
+## Product catalog
+
+Open `/products` to view the RTK Query-powered product catalog. It loads from `https://ishop.cheat.casa/api/v1/products` and displays the results in a shadcn Data Table with search, sorting, pagination, loading, error, and refresh states.
+
+## Development
 
 ## Getting Started
 
